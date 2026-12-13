@@ -66,22 +66,37 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <h2>{copy['care_beyond_the_appointment']}</h2>
             <p>{s.aftercare}</p>
             {s.slug === 'dental-implants' && (
-              <section className="implant-clinical-results" aria-labelledby="fixed-restoration-title">
-                <h2 id="fixed-restoration-title">Dental Implant for Fixed Restoration of Teeth</h2>
+              <>
                 <figure className="clinical-care-image">
                   <ExpandableImage
-                    src={assetPath('/images/results/dental-implant-fixed-restoration.jpeg')}
-                    alt="Clinical view of two dental implants placed for a fixed teeth restoration"
-                    label="Dental implants for fixed teeth restoration"
+                    src={assetPath('/images/results/implant-placement-clinical-view.webp')}
+                    alt="Clinical view of a dental implant component positioned at a healed tooth replacement site"
+                    label="Dental implant placement - clinical view"
                     sizes="(max-width: 900px) 100vw, 760px"
-                    aspectRatio="4160 / 1893"
+                    aspectRatio="1281 / 536"
                   />
                   <figcaption>
-                    Dental implants placed as part of a planned fixed restoration. Treatment is
-                    tailored following clinical assessment and individual treatment planning.
+                    Clinical view of an implant component at a healed tooth-replacement site. Image
+                    supplied and approved for website use by META DENTAL.
                   </figcaption>
                 </figure>
-              </section>
+                <section className="implant-clinical-results" aria-labelledby="fixed-restoration-title">
+                  <h2 id="fixed-restoration-title">Dental Implant for Fixed Restoration of Teeth</h2>
+                  <figure className="clinical-care-image">
+                    <ExpandableImage
+                      src={assetPath('/images/results/dental-implant-fixed-restoration.jpeg')}
+                      alt="Clinical view of two dental implants placed for a fixed teeth restoration"
+                      label="Dental implants for fixed teeth restoration"
+                      sizes="(max-width: 900px) 100vw, 760px"
+                      aspectRatio="4160 / 1893"
+                    />
+                    <figcaption>
+                      Dental implants placed as part of a planned fixed restoration. Treatment is
+                      tailored following clinical assessment and individual treatment planning.
+                    </figcaption>
+                  </figure>
+                </section>
+              </>
             )}
             {s.slug === 'wisdom-tooth-extraction' && (
               <figure className="clinical-care-image">
