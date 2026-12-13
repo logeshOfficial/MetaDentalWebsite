@@ -74,7 +74,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     alt="Clinical view of two dental implants placed for a fixed teeth restoration"
                     label="Dental implants for fixed teeth restoration"
                     sizes="(max-width: 900px) 100vw, 760px"
-                    aspectRatio="930 / 2048"
+                    aspectRatio="4160 / 1893"
                   />
                   <figcaption>
                     Dental implants placed as part of a planned fixed restoration. Treatment is
