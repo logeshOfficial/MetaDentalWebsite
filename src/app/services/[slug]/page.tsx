@@ -1,3 +1,4 @@
+import { guides, guidePath, implantTitle } from '@/data/implant-guides';
 import { interfaceCopy } from '@/config/copy';
 const copy = interfaceCopy.app_services_slug_page;
 import Link from 'next/link';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = services.find((s) => s.slug === slug);
   if (!s) return {};
   return seo(
-    s.name + ' in ECR, Chennai',
+    s.slug === 'dental-implants' ? implantTitle : s.name + ' in ECR, Chennai',
     s.summary,
     '/services/' + s.slug + '/',
     isServiceApproved(s),
@@ -48,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
       <PageIntro
         eyebrow={s.category + ' · ECR, CHENNAI'}
-        title={s.name + ' in ECR, Chennai'}
+        title={s.slug === 'dental-implants' ? implantTitle : s.name + ' in ECR, Chennai'}
         description={s.summary}
       />
       <section className="section">
@@ -95,6 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                       tailored following clinical assessment and individual treatment planning.
                     </figcaption>
                   </figure>
+                <p><Link href={guidePath(guides[0])}>Explore fixed teeth restoration with implants</Link></p>
                 </section>
                 <section className="implant-clinical-results" aria-labelledby="lower-full-arch-title">
                   <h2 id="lower-full-arch-title">Lower Full Arch Fixed Teeth with Implants Supported</h2>
@@ -108,6 +110,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     />
                     <figcaption>Implant-supported fixed teeth for the entire lower jaw.</figcaption>
                   </figure>
+                <p><Link href={guidePath(guides[1])}>Explore lower full arch dental implants</Link></p>
                 </section>
               </>
             )}
@@ -193,7 +196,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {
               '@type': 'WebPage',
               '@id': absolute('/services/' + s.slug + '/#page'),
-              name: s.name + ' in ECR, Chennai',
+              name: s.slug === 'dental-implants' ? implantTitle : s.name + ' in ECR, Chennai',
               description: s.summary,
               url: absolute('/services/' + s.slug + '/'),
               about: { '@id': absolute('/services/' + s.slug + '/#service') },

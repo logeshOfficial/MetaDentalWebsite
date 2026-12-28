@@ -1,3 +1,4 @@
+import { guides, guidePath, implantsApproved } from '@/data/implant-guides';
 import type { MetadataRoute } from 'next';
 import { services, isServiceApproved } from '@/data/services';
 import { doctors } from '@/data/doctors';
@@ -9,6 +10,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!allowIndexing) return [];
   const paths = [
+    ...(implantsApproved ? guides.map(guidePath) : []),
     '/',
     '/about/',
     '/services/',

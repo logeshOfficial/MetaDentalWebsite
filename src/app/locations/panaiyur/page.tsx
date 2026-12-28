@@ -1,3 +1,4 @@
+import { guides, guidePath } from '@/data/implant-guides';
 import { interfaceCopy } from '@/config/copy';
 const copy = interfaceCopy.app_locations_panaiyur_page;
 import Link from 'next/link';
@@ -46,6 +47,14 @@ export default function Page() {
               <Link href="/services/dentures/">complete or partial dentures</Link>, depending on an
               individual assessment.
             </p>
+            <p>Explore two implant options at the Panaiyur clinic.</p>
+            <ul>
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={guidePath(g)}>{g.title}</Link>
+                </li>
+              ))}
+            </ul>
             <p>
               Orthodontic consultations cover{' '}
               <Link href="/services/braces-orthodontics/">braces</Link> and{' '}
