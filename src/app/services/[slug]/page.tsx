@@ -96,6 +96,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     </figcaption>
                   </figure>
                 </section>
+                <section className="implant-clinical-results" aria-labelledby="lower-full-arch-title">
+                  <h2 id="lower-full-arch-title">Lower Full Arch Fixed Teeth with Implants Supported</h2>
+                  <figure className="clinical-care-image">
+                    <ExpandableImage
+                      src={assetPath('/images/results/lower-full-arch.jpeg')}
+                      alt="Front view of a full arch of lower replacement teeth with pink gum material and implant connectors"
+                      label="Implant-supported lower full arch"
+                      sizes="(max-width: 900px) 100vw, 760px"
+                      aspectRatio="1600 / 975"
+                    />
+                    <figcaption>Implant-supported fixed teeth for the entire lower jaw.</figcaption>
+                  </figure>
+                </section>
               </>
             )}
             {s.slug === 'wisdom-tooth-extraction' && (
