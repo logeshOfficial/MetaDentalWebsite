@@ -43,8 +43,8 @@ export const navigation = [
   { label: 'Our doctors', href: '/doctors/' },
   { label: 'Our clinic', href: '/about/' },
   { label: 'Cases', href: '/results/' },
-  { label: 'Reviews', href: '/reviews/' },
-  { label: 'Blog', href: '/blog/' },
+  { label: 'Google Reviews', href: '/reviews/' },
+  { label: 'Google Posts', href: '/gpost/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -54,6 +54,6 @@ export const footerNavigation = [
   { label: 'Treatments', href: '/services/' },
   { label: 'Patient reviews', href: '/reviews/' },
   { label: 'Clinical case gallery', href: '/results/' },
-  { label: 'Blog', href: '/blog/' },
+  { label: 'Gpost', href: '/gpost/' },
 ];
 export const labels = { book: 'Book an appointment' };

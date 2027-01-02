@@ -227,7 +227,7 @@ export async function GET(request: Request) {
     console.error('[google-reviews]', message);
     // Return the error detail so we can debug
     return NextResponse.json(
-      { error: 'Reviews temporarily unavailable', detail: message },
+      { error: 'GReviews temporarily unavailable', detail: message },
       { status: 502 },
     );
   }

@@ -5,7 +5,7 @@
   --color-brand: var(--primary);
 }
 
-/* Reviews: turn the feedback prompt into a useful patient action panel. */
+/* GReviews: turn the feedback prompt into a useful patient action panel. */
 .review-smiles-banner {
   position: relative;
   margin: 0 0 clamp(52px, 7vw, 84px);
