@@ -27,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="container">
         <Breadcrumbs
           items={[
-            { name: 'Dental guides', href: '/blog/' },
+            { name: 'Dental guides', href: '/gpost/' },
             { name: a.title, href: '/blog/' + slug + '/' },
           ]}
         />

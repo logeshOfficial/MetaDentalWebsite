@@ -70,7 +70,7 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
         <h2 id="clinic-updates">{live.length ? 'Recent Google posts' : 'Clinic news'}</h2>
         <div className={styles.controls}>
           {!archive && (
-            <Link href="/blog/" className="text-link">
+            <Link href="/gpost/" className="text-link">
               View all updates
             </Link>
           )}

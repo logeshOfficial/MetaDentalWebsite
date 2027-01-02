@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/doctors/',
     '/contact/',
     '/book-appointment/',
-    '/blog/',
+    '/gpost/',
     '/reviews/',
     '/results/',
     '/locations/panaiyur/',

@@ -11,7 +11,7 @@ const routes = [
   '/book-appointment/',
   '/reviews/',
   '/results/',
-  '/blog/',
+  '/gpost/',
   '/locations/panaiyur/',
   '/privacy/',
   '/terms/',

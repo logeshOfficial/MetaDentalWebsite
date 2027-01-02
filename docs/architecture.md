@@ -27,7 +27,7 @@ Next.js App Router; TypeScript strict mode; Tailwind CSS 4; server-rendered/stat
 - /locations/panaiyur/ — actual clinic location; nearby areas mentioned without fake branches
 - /reviews/ — link to live independent reviews; no stale numbers
 - /results/ — expectations and consultation; no unverified patient photos
-- /blog/ and /blog/[slug]/ — scalable editorial hub; three drafts excluded pending review
+- /google post/ and /google post/[slug]/ — scalable editorial hub; three drafts excluded pending review
 - /privacy/, /terms/, /medical-disclaimer/ — editable policy templates pending owner review
 
 ## Linking and structured data
