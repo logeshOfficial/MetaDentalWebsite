@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <div className="container">
-        <Breadcrumbs items={[{ name: 'Google Post', href: '/Gpost/' }]} />
+        <Breadcrumbs items={[{ name: 'Google Post', href: '/gpost/' }]} />
         <p className="eyebrow">Meta Dental &middot; Panaiyur, Chennai</p>
         <h1>Clinic updates and dental guides</h1>
       </div>
