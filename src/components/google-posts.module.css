@@ -1,0 +1,84 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.controls a {
+  margin-right: auto;
+}
+.controls button {
+  cursor: pointer;
+  background: white;
+  color: #13564f;
+  border: 1px solid #84bcb4;
+  border-radius: 24px;
+  padding: 9px 17px;
+  font: inherit;
+}
+.controls button:hover,
+.controls button:focus-visible {
+  background: #13564f;
+  color: white;
+}
+.grid {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 0 16px;
+}
+.grid .card {
+  scroll-snap-align: start;
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+}
+@media (max-width: 940px) {
+  .grid .card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+@media (max-width: 620px) {
+  .grid .card {
+    flex-basis: 100%;
+  }
+}
+.card {
+  border: 1px solid #d5e5e3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: #f4f9f8;
+}
+.card div {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+}
+.card time {
+  font-size: 0.86rem;
+  color: #496663;
+}
+.card p {
+  margin: 14px 0 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.card a {
+  margin-top: auto;
+}

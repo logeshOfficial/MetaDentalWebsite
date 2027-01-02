@@ -34,7 +34,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Prepare static demo
-        run: mv src/app/api/google-reviews "$RUNNER_TEMP/google-reviews-route"
+        run: |
+          mv src/app/api/google-reviews "$RUNNER_TEMP/google-reviews-route"
+          mv src/app/api/google-posts "$RUNNER_TEMP/google-posts-route"
 
       - name: Build website
         env:

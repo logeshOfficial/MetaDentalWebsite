@@ -11,6 +11,7 @@ import { seo } from '@/lib/seo';
 import { BookButton } from '@/components/site-shell';
 import { ServiceCards, DoctorCards } from '@/components/content-cards';
 import { FAQ, CTA } from '@/components/ui';
+import { GooglePosts } from '@/components/google-posts';
 import { GoogleReviews } from '@/components/google-reviews';
 import { ClinicGallery } from '@/components/clinic-gallery';
 import { HeroClinicCarousel } from '@/components/hero-clinic-carousel';
@@ -197,9 +198,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <GooglePosts />
       <section className="section" id="reviews">
         <div className="container">
           <GoogleReviews />
+          <Link className="text-link" href="/clinic-updates/">See clinic news from Panaiyur</Link>
         </div>
       </section>
       <section className="section faq-section">
