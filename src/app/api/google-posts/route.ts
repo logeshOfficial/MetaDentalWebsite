@@ -29,7 +29,8 @@ async function load() {
     GOOGLE_BUSINESS_ACCOUNT_ID: account,
     GOOGLE_BUSINESS_LOCATION_ID: location,
   } = process.env;
-  if (!client_id || !client_secret || !refresh_token || !account || !location) return [];
+  if (!client_id || !client_secret || !refresh_token || !account || !location)
+    throw Error('Business Profile configuration incomplete');
   const signal = AbortSignal.timeout(12000);
   const auth = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -45,7 +46,7 @@ async function load() {
   if (!auth.ok) throw Error('OAuth ' + auth.status);
   const { access_token } = await auth.json();
   if (!access_token) throw Error('Missing token');
-  const endpoint = `https://mybusiness.googleapis.com/v4/accounts/${account}/locations/${location}/localPosts`;
+  const endpoint = `https://mybusiness.googleapis.com/v4/accounts/${account.trim().replace(/^accounts\//, '')}/locations/${location.trim().replace(/^locations\//, '')}/localPosts`;
   const posts: Post[] = [];
   let pageToken = '';
   do {
@@ -80,10 +81,13 @@ async function load() {
 
 let cached: Promise<Awaited<ReturnType<typeof load>>> | undefined;
 let expires = 0;
+let failed = false;
 export async function GET() {
   if (!cached || Date.now() >= expires) {
     expires = Date.now() + 3600000;
+    failed = false;
     cached = load().catch((error) => {
+      failed = true;
       console.warn(
         'Google posts unavailable',
         error instanceof Error ? error.message : 'request failed',
@@ -92,5 +96,14 @@ export async function GET() {
       return [];
     });
   }
-  return NextResponse.json({ posts: await cached }, { headers: { 'Cache-Control': 'no-store' } });
+  const posts = await cached;
+  return NextResponse.json(
+    { posts },
+    {
+      headers: {
+        'Cache-Control': 'no-store',
+        'X-Posts-Status': posts.length ? 'live' : failed ? 'unavailable' : 'empty',
+      },
+    },
+  );
 }

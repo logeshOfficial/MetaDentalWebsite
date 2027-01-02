@@ -202,7 +202,7 @@ export default function Home() {
       <section className="section" id="reviews">
         <div className="container">
           <GoogleReviews />
-          <Link className="text-link" href="/clinic-updates/">See clinic news from Panaiyur</Link>
+          <Link className="text-link" href="/blog/">Visit the Meta Dental blog</Link>
         </div>
       </section>
       <section className="section faq-section">

@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
+import originals from '@/data/clinic-news.json';
+import { assetPath } from '@/lib/paths';
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import styles from './google-posts.module.css';
@@ -33,14 +35,16 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
   }
-  const [posts, setPosts] = useState<Update[]>([]);
+  const [live, setLive] = useState<Update[]>([]);
+  const posts: Update[] = live.length ? live : originals;
+  const [expanded, setExpanded] = useState<string | null>(null);
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_STATIC_DEMO === 'true') return;
     const controller = new AbortController();
     fetch('/api/google-posts/', { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (Array.isArray(data?.posts)) setPosts(data.posts);
+        if (Array.isArray(data?.posts)) setLive(data.posts.slice(0, 10));
       })
       .catch(() => {});
     return () => controller.abort();
@@ -52,22 +56,16 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
     }, 6500);
     return () => clearInterval(id);
   }, [paused, hover, reduced, posts.length]);
-  if (!posts.length)
-    return archive ? (
-      <div className="container">
-        <a className="text-link" href={site.maps}>
-          View updates on Google Maps
-        </a>
-      </div>
-    ) : null;
   return (
     <section className="section" aria-labelledby="clinic-updates">
       <div className="container">
-        <p className="eyebrow">From our Google Business Profile</p>
-        <h2 id="clinic-updates">{archive ? 'Recent Google posts' : 'Clinic updates'}</h2>
+        <p className="eyebrow">
+          {live.length ? 'From our Google Business Profile' : 'From the Meta Dental team'}
+        </p>
+        <h2 id="clinic-updates">{live.length ? 'Recent Google posts' : 'Clinic news'}</h2>
         <div className={styles.controls}>
           {!archive && (
-            <Link href="/clinic-updates/" className="text-link">
+            <Link href="/blog/" className="text-link">
               View all updates
             </Link>
           )}
@@ -108,7 +106,7 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
               {post.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={post.image}
+                  src={assetPath(post.image)}
                   loading="lazy"
                   alt=""
                   referrerPolicy="no-referrer"
@@ -126,14 +124,30 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
                     timeZone: 'Asia/Kolkata',
                   })}
                 </time>
-                <p>{post.text}</p>
+                <p className={expanded === post.date + post.text ? styles.full : undefined}>
+                  {post.text}
+                </p>
+                {post.text.length > 0 && (
+                  <button
+                    className={styles.read}
+                    aria-expanded={expanded === post.date + post.text}
+                    onClick={() => {
+                      setPaused(true);
+                      setExpanded(
+                        expanded === post.date + post.text ? null : post.date + post.text,
+                      );
+                    }}
+                  >
+                    {expanded === post.date + post.text ? 'Show less' : 'Read full post'}
+                  </button>
+                )}
                 <a
                   className="text-link"
                   href={post.link || site.maps}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {post.link ? 'Read on Google' : 'View clinic on Google Maps'} ↗
+                  {post.link ? 'Read on Google' : 'View clinic on Google Maps'}
                 </a>
               </div>
             </article>

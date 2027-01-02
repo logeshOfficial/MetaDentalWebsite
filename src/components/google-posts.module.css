@@ -82,3 +82,19 @@
 .card a {
   margin-top: auto;
 }
+
+.card p.full {
+  display: block;
+  overflow: visible;
+}
+.read {
+  cursor: pointer;
+  align-self: flex-start;
+  font: inherit;
+  background: none;
+  color: #13564f;
+  border: none;
+  padding: 0;
+  margin: 0 0 18px;
+  text-decoration: underline;
+}

@@ -54,6 +54,6 @@ export const footerNavigation = [
   { label: 'Treatments', href: '/services/' },
   { label: 'Patient reviews', href: '/reviews/' },
   { label: 'Clinical case gallery', href: '/results/' },
-  { label: 'Dental guides', href: '/blog/' },
+  { label: 'Blog', href: '/blog/' },
 ];
 export const labels = { book: 'Book an appointment' };

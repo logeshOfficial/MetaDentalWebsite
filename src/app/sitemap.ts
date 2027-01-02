@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/doctors/',
     '/contact/',
     '/book-appointment/',
-    '/clinic-updates/',
+    '/blog/',
     '/reviews/',
     '/results/',
     '/locations/panaiyur/',
@@ -25,6 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.filter(isServiceApproved).map((s) => '/services/' + s.slug + '/'),
   ];
   const published = articles.filter((a) => a.status === 'published' && a.reviewer && a.reviewedAt);
-  if (published.length) paths.push('/blog/', ...published.map((a) => '/blog/' + a.slug + '/'));
+  if (published.length) paths.push(...published.map((a) => '/blog/' + a.slug + '/'));
   return paths.map((p) => ({ url: absolute(p) }));
 }
