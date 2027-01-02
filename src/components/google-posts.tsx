@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import originals from '@/data/clinic-news.json';
 import { assetPath } from '@/lib/paths';
 import Link from 'next/link';
@@ -10,7 +11,8 @@ type Update = { date: string; text: string; link?: string; image?: string };
 export function GooglePosts({ archive = false }: { archive?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const [hover, setHover] = useState(false);
+  const [gesture, setGesture] = useState(false);
+  const [stepId, restart] = useState(0);
   const [reduced, setReduced] = useState(true);
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,7 +24,10 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
   function move(dir: number) {
     const el = track.current;
     if (!el || !el.firstElementChild) return;
-    const step = el.firstElementChild.getBoundingClientRect().width + 24;
+    const step =
+      el.children.length > 1
+        ? el.children[1].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left
+        : 0;
     const max = el.scrollWidth - el.clientWidth;
     const left =
       dir > 0 && el.scrollLeft >= max - 2
@@ -50,12 +55,12 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
     return () => controller.abort();
   }, []);
   useEffect(() => {
-    if (paused || hover || reduced || posts.length < 2) return;
+    if (paused || gesture || expanded || reduced || posts.length < 2) return;
     const id = setInterval(() => {
       if (!document.hidden) move(1);
-    }, 6500);
+    }, 5000);
     return () => clearInterval(id);
-  }, [paused, hover, reduced, posts.length]);
+  }, [paused, gesture, expanded, reduced, posts.length, stepId]);
   return (
     <section className="section" aria-labelledby="clinic-updates">
       <div className="container">
@@ -69,89 +74,99 @@ export function GooglePosts({ archive = false }: { archive?: boolean }) {
               View all updates
             </Link>
           )}
-          {posts.length > 1 && (
-            <>
-              <button
-                onClick={() => {
-                  setPaused(true);
-                  move(-1);
-                }}
-              >
-                Previous
-              </button>
-              {!reduced && (
-                <button onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
-              )}
-              <button
-                onClick={() => {
-                  setPaused(true);
-                  move(1);
-                }}
-              >
-                Next
-              </button>
-            </>
+          {posts.length > 1 && !reduced && (
+            <button
+              type="button"
+              onClick={() => {
+                setExpanded(null);
+                setPaused(!paused && !expanded);
+              }}
+            >
+              {paused || expanded ? 'Play' : 'Pause'}
+            </button>
           )}
         </div>
-        <div
-          className={styles.grid}
-          ref={track}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-          onFocusCapture={() => setPaused(true)}
-          onTouchStart={() => setPaused(true)}
-        >
-          {posts.map((post) => (
-            <article className={styles.card} key={post.date + post.text}>
-              {post.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={assetPath(post.image)}
-                  loading="lazy"
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.hidden = true;
+        <div className={styles.frame}>
+          {posts.length > 1 &&
+            [-1, 1].map((dir) => {
+              const Icon = dir < 0 ? ChevronLeft : ChevronRight;
+              return (
+                <button
+                  key={dir}
+                  type="button"
+                  className={dir < 0 ? styles.previous : styles.next}
+                  aria-label={dir < 0 ? 'Previous post' : 'Next post'}
+                  onClick={() => {
+                    setExpanded(null);
+                    restart((n) => n + 1);
+                    move(dir);
                   }}
-                />
-              )}
-              <div>
-                <time dateTime={post.date}>
-                  {new Date(post.date).toLocaleDateString('en-IN', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                    timeZone: 'Asia/Kolkata',
-                  })}
-                </time>
-                <p className={expanded === post.date + post.text ? styles.full : undefined}>
-                  {post.text}
-                </p>
-                {post.text.length > 0 && (
-                  <button
-                    className={styles.read}
-                    aria-expanded={expanded === post.date + post.text}
-                    onClick={() => {
-                      setPaused(true);
-                      setExpanded(
-                        expanded === post.date + post.text ? null : post.date + post.text,
-                      );
-                    }}
-                  >
-                    {expanded === post.date + post.text ? 'Show less' : 'Read full post'}
-                  </button>
-                )}
-                <a
-                  className="text-link"
-                  href={post.link || site.maps}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
-                  {post.link ? 'Read on Google' : 'View clinic on Google Maps'}
-                </a>
-              </div>
-            </article>
-          ))}
+                  <Icon aria-hidden="true" size={26} />
+                </button>
+              );
+            })}
+          <div
+            className={styles.grid}
+            ref={track}
+            onFocusCapture={(e) => {
+              if (e.target.matches(':focus-visible')) setPaused(true);
+            }}
+            onTouchStart={() => setGesture(true)}
+            onTouchEnd={() => setGesture(false)}
+            onTouchCancel={() => setGesture(false)}
+          >
+            {posts.map((post) => (
+              <article className={styles.card} key={post.date + post.text}>
+                {post.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={assetPath(post.image)}
+                    loading="lazy"
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                )}
+                <div>
+                  <time dateTime={post.date}>
+                    {new Date(post.date).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                      timeZone: 'Asia/Kolkata',
+                    })}
+                  </time>
+                  <p className={expanded === post.date + post.text ? styles.full : undefined}>
+                    {post.text}
+                  </p>
+                  {post.text.length > 0 && (
+                    <button
+                      className={styles.read}
+                      aria-expanded={expanded === post.date + post.text}
+                      onClick={() => {
+                        setExpanded(
+                          expanded === post.date + post.text ? null : post.date + post.text,
+                        );
+                      }}
+                    >
+                      {expanded === post.date + post.text ? 'Show less' : 'Read full post'}
+                    </button>
+                  )}
+                  <a
+                    className="text-link"
+                    href={post.link || site.maps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {post.link ? 'Read on Google' : 'View clinic on Google Maps'}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
